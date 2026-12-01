@@ -21,16 +21,16 @@
     "how": "fetched"
   },
   "Contra Costa": {
-    "yes": 243550,
-    "no": 179586,
-    "asOf": "2026-11-20T16:26:06",
+    "yes": 243791,
+    "no": 179728,
+    "asOf": "2026-11-30T12:18:05",
     "sourceUrl": "https://www.contracosta.ca.gov/7761/Election-Results",
     "how": "entered by hand"
   },
   "Santa Clara": {
-    "yes": 331840,
-    "no": 264985,
-    "asOf": "2026-11-20T16:27:53",
+    "yes": 331965,
+    "no": 265062,
+    "asOf": "2026-11-30T16:49:39",
     "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
     "how": "entered by hand"
   }

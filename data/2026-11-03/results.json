@@ -117,15 +117,15 @@
       "final": false
     },
     "RTM": {
-      "yes": 1359974,
-      "no": 792178,
+      "yes": 1360340,
+      "no": 792397,
       "yesPct": 63.2,
       "noPct": 36.8,
       "outcome": "leading",
       "final": false,
       "source": "Sum of the five counties' official results",
       "sourceUrl": "",
-      "updated": "Nov 20, 4:26 p.m. to Nov 30, 4:50 p.m. PT, varying by county",
+      "updated": "Nov 23, 4:00 p.m. to Nov 30, 4:50 p.m. PT, varying by county",
       "counties": [
         {
           "name": "Alameda",
@@ -136,9 +136,9 @@
         },
         {
           "name": "Contra Costa",
-          "yes": 243550,
-          "no": 179586,
-          "asOf": "Nov 20, 4:26 p.m.",
+          "yes": 243791,
+          "no": 179728,
+          "asOf": "Nov 30, 12:18 p.m.",
           "sourceUrl": "https://www.contracosta.ca.gov/7761/Election-Results"
         },
         {
@@ -157,9 +157,9 @@
         },
         {
           "name": "Santa Clara",
-          "yes": 331840,
-          "no": 264985,
-          "asOf": "Nov 20, 4:27 p.m.",
+          "yes": 331965,
+          "no": 265062,
+          "asOf": "Nov 30, 4:49 p.m.",
           "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary"
         }
       ]
