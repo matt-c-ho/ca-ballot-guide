@@ -159,6 +159,8 @@ python3 scripts/fetch-rtm.py --county "Contra Costa=123456,98765" --county "Sant
 
 If a county report shows only a date, pass just the date (`--as-of "Nov 3, 2026"`). The page then says the time was not given. RTM appears on the site only once all five counties are present. Its page lists each county with its own update time, so a hand-entered county that has fallen behind is visible. The fetcher refuses a county whose total vote falls or whose update time goes backward. The results routines run it after the state fetch, and their environment must also allow `www.alamedacountyca.gov`, `www.sfelections.org`, `smcacre.gov`, and `www.livevoterturnout.com`.
 
+Enter each county's certified results with `--final` added to the `--county` command. This includes the three fetched counties: enter those by hand from their certified results. A certified county is locked. The routines no longer fetch it, and a hand entry without `--final` is refused, so to correct a certified figure, run the command again with `--final`. Its page line reads "certified" instead of "updated". Once all five counties are certified, the script marks RTM `passed` or `failed` with `final: true`. Don't set those by hand for RTM: the script would overwrite them.
+
 **Measures O, P, Q and R are entered by hand.** The Santa Clara County Registrar blocks automated requests. For example:
 
 ```

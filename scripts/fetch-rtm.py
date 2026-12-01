@@ -6,6 +6,11 @@
   python3 scripts/fetch-rtm.py --county "Santa Clara=812345,690123"  (plain digits) --as-of "Nov 5, 2026 5:00 PM" \
       --source-url https://vote.santaclaracounty.gov/...
       Enter a county by hand from its official results page.
+  python3 scripts/fetch-rtm.py --county "Santa Clara=812345,690123" --final --as-of "Dec 3, 2026 4:00 PM" \
+      --source-url https://...
+      Enter a county's certified results. Its figures are then locked: later fetches skip it,
+      and a hand entry without --final is refused. Once all five counties are certified, RTM
+      is marked passed or failed and final.
 
 Contra Costa and Santa Clara block automated requests, so they are entered by hand. Each
 county's latest figures are kept in data/2026-11-03/rtm-counties.json. RTM passes on the
@@ -125,6 +130,7 @@ def main():
     ap.add_argument("--county", action="append", default=[], metavar="NAME=YES,NO")
     ap.add_argument("--as-of", help='update time shown on the county page, e.g. "Nov 5, 2026 5:00 PM"')
     ap.add_argument("--source-url", help="the county results page the figures came from")
+    ap.add_argument("--final", action="store_true", help="the --county figures are the county's certified results")
     a = ap.parse_args()
 
     path = f"{DIR}/rtm-counties.json"
@@ -136,6 +142,8 @@ def main():
     notes, fresh = [], {}
 
     try:
+        if a.final and not a.county:
+            raise Refused("--final needs --county with the certified figures")
         if a.county:
             if not (a.as_of and a.source_url and a.source_url.startswith("https://")):
                 raise Refused("--county needs --as-of and an https --source-url")
@@ -153,9 +161,14 @@ def main():
                 m = re.fullmatch(r"\s*([A-Za-z ]+?)\s*=\s*(\d+)\s*,\s*(\d+)\s*", item)
                 if not m or m[1] not in COUNTIES:
                     raise Refused(f"{item!r} must be COUNTY=YES,NO in plain digits (no thousands commas), with COUNTY one of {', '.join(COUNTIES)}")
+                if store.get(m[1], {}).get("certified") and not a.final:
+                    raise Refused(f"{m[1]} is already certified; pass --final to correct its certified figures")
                 fresh[m[1]] = (num(m[2]), num(m[3]), t, a.source_url, "entered by hand")
         else:
             for county, fetch in FETCHERS.items():
+                if store.get(county, {}).get("certified"):
+                    notes.append(f"{county}: certified, not fetched")
+                    continue
                 try:
                     yes, no, t = fetch()
                     fresh[county] = (yes, no, t, RESULTS_PAGE[county], "fetched")
@@ -169,6 +182,8 @@ def main():
             if old and old["asOf"] > t.isoformat():
                 raise Refused(f"{county}: update time {t} is older than the stored {old['asOf']}")
             store[county] = {"yes": yes, "no": no, "asOf": t.isoformat(), "sourceUrl": url, "how": how}
+            if a.final:
+                store[county]["certified"] = True
     except Refused as e:
         print(f"REFUSED: {e}. Files left unchanged.")
         sys.exit(1)
@@ -176,7 +191,7 @@ def main():
     for n in notes: print("NOTE:", n)
     for county in COUNTIES:
         c = store.get(county)
-        print(f"{county}: " + (f"{c['yes']:,} yes, {c['no']:,} no, as of {c['asOf']} ({c['how']})" if c else "missing"))
+        print(f"{county}: " + (f"{c['yes']:,} yes, {c['no']:,} no, as of {c['asOf']} ({c['how']}{', certified' if c.get('certified') else ''})" if c else "missing"))
 
     missing = [c for c in COUNTIES if c not in store]
     results = json.load(open(f"{DIR}/results.json", encoding="utf8"))
@@ -184,13 +199,16 @@ def main():
         yes = sum(store[c]["yes"] for c in COUNTIES)
         no = sum(store[c]["no"] for c in COUNTIES)
         oldest = min(store[c]["asOf"] for c in COUNTIES)
+        final = all(store[c].get("certified") for c in COUNTIES)
         results["measures"]["RTM"] = {
             "yes": yes, "no": no, "yesPct": round(100 * yes / (yes + no), 1), "noPct": round(100 * no / (yes + no), 1),
-            "outcome": "leading" if yes > no else "trailing", "final": False,
+            "outcome": ("passed" if yes > no else "failed") if final else ("leading" if yes > no else "trailing"),
+            "final": final,
             "source": "Sum of the five counties' official results", "sourceUrl": "",
             "updated": f"{label(oldest)} to {label(max(store[c]['asOf'] for c in COUNTIES))} PT, varying by county",
             "counties": [{"name": c, "yes": store[c]["yes"], "no": store[c]["no"], "asOf": label(store[c]["asOf"]),
-                          "sourceUrl": store[c]["sourceUrl"]} for c in COUNTIES],
+                          "sourceUrl": store[c]["sourceUrl"], **({"certified": True} if store[c].get("certified") else {})}
+                         for c in COUNTIES],
         }
         print(f"RTM combined: {yes:,} yes, {no:,} no ({results['measures']['RTM']['yesPct']}% yes), {results['measures']['RTM']['outcome']}")
     else:
