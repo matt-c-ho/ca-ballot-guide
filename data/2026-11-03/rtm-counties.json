@@ -11,14 +11,16 @@
     "no": 68541,
     "asOf": "2026-12-01T15:00:00",
     "sourceUrl": "https://www.sfelections.org/results/20261103/",
-    "how": "fetched"
+    "how": "entered by hand",
+    "certified": true
   },
   "San Mateo": {
     "yes": 159309,
     "no": 100702,
     "asOf": "2026-12-03T15:20:33",
     "sourceUrl": "https://smcacre.gov/elections/november-3-2026-election-results",
-    "how": "fetched"
+    "how": "entered by hand",
+    "certified": true
   },
   "Contra Costa": {
     "yes": 243791,
