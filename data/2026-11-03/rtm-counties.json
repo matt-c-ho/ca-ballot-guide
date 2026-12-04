@@ -4,7 +4,8 @@
     "no": 178370,
     "asOf": "2026-11-25T18:34:00",
     "sourceUrl": "https://www.alamedacountyca.gov/rovresults/260/",
-    "how": "fetched"
+    "how": "entered by hand",
+    "certified": true
   },
   "San Francisco": {
     "yes": 260780,

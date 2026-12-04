@@ -121,8 +121,8 @@
       "no": 792403,
       "yesPct": 63.2,
       "noPct": 36.8,
-      "outcome": "leading",
-      "final": false,
+      "outcome": "passed",
+      "final": true,
       "source": "Sum of the five counties' official results",
       "sourceUrl": "",
       "updated": "Nov 25, 6:34 p.m. to Dec 3, 3:20 p.m. PT, varying by county",
@@ -132,7 +132,8 @@
           "yes": 364511,
           "no": 178370,
           "asOf": "Nov 25, 6:34 p.m.",
-          "sourceUrl": "https://www.alamedacountyca.gov/rovresults/260/"
+          "sourceUrl": "https://www.alamedacountyca.gov/rovresults/260/",
+          "certified": true
         },
         {
           "name": "Contra Costa",
