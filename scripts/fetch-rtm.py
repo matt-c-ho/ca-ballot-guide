@@ -80,14 +80,15 @@ def san_francisco():
     t = text(get(PAGES["San Francisco"]))
     i = t.find("MEASURE RTM - REGIONAL")
     m = re.search(r"YES ([\d,]+) [\d.]+% NO ([\d,]+) [\d.]+% Total", t[i:i + 3000]) if i >= 0 else None
-    u = re.search(r"(\w+ \d{1,2}, \d{4} \d{1,2}:\d\d [AP]M)\s+XML\s+Next Update", t)
+    # "November 20, 2026 4:00 PM XML Next Update" during the count; "Final Update: December 1st, 2026 3:00 PM XML" after.
+    u = re.search(r"(\w+ \d{1,2})(?:st|nd|rd|th)?(, \d{4} \d{1,2}:\d\d [AP]M)\s+XML", t)
     if not m or not u:
         raise Refused("San Francisco: RTM totals or update time not found on the results page")
-    return num(m[1]), num(m[2]), when(u[1], "%B %d, %Y %I:%M %p")
+    return num(m[1]), num(m[2]), when(u[1] + u[2], "%B %d, %Y %I:%M %p")
 
 
 def san_mateo():
-    link = re.search(r'<a[^>]*href="(/media/\d+/download[^"]*)"[^>]*title="Results on CSV"', get(PAGES["San Mateo"]))
+    link = re.search(r'<a[^>]*href="(/media/\d+(?:/download)?[^"]*)"[^>]*title="Results on CSV"', get(PAGES["San Mateo"]))
     if not link:
         raise Refused("San Mateo: 'Results on CSV' link not found on the county's results page")
     rows = list(csv.reader(io.StringIO(get("https://smcacre.gov" + html.unescape(link[1])))))
