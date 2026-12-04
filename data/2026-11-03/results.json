@@ -1,116 +1,116 @@
 {
   "status": "partial",
-  "updated": "December 2, 2026, 4:15 p.m. PT · 100.0% (23,860 of 23,860) precincts reporting",
+  "updated": "December 3, 2026, 5:07 p.m. PT · 100.0% (23,860 of 23,860) precincts reporting",
   "source": "California Secretary of State, semi-official results",
   "sourceUrl": "https://electionresults.sos.ca.gov/returns/ballot-measures",
   "measures": {
     "1": {
-      "yes": 7918626,
-      "no": 5016145,
+      "yes": 7918652,
+      "no": 5016159,
       "yesPct": 61.2,
       "noPct": 38.8,
       "outcome": "leading",
       "final": false
     },
     "2": {
-      "yes": 7924666,
-      "no": 4998118,
+      "yes": 7924690,
+      "no": 4998135,
       "yesPct": 61.3,
       "noPct": 38.7,
       "outcome": "leading",
       "final": false
     },
     "3": {
-      "yes": 7939689,
-      "no": 5102647,
+      "yes": 7939713,
+      "no": 5102664,
       "yesPct": 60.9,
       "noPct": 39.1,
       "outcome": "leading",
       "final": false
     },
     "4": {
-      "yes": 6359176,
-      "no": 6403170,
+      "yes": 6359196,
+      "no": 6403190,
       "yesPct": 49.8,
       "noPct": 50.2,
       "outcome": "trailing",
       "final": false
     },
     "5": {
-      "yes": 6515828,
-      "no": 6025258,
+      "yes": 6515852,
+      "no": 6025278,
       "yesPct": 52.0,
       "noPct": 48.0,
       "outcome": "leading",
       "final": false
     },
     "37": {
-      "yes": 8048202,
-      "no": 4815012,
+      "yes": 8048228,
+      "no": 4815025,
       "yesPct": 62.6,
       "noPct": 37.4,
       "outcome": "leading",
       "final": false
     },
     "38": {
-      "yes": 6950824,
-      "no": 5942603,
+      "yes": 6950842,
+      "no": 5942625,
       "yesPct": 53.9,
       "noPct": 46.1,
       "outcome": "leading",
       "final": false
     },
     "39": {
-      "yes": 5176710,
-      "no": 7943391,
+      "yes": 5176727,
+      "no": 7943412,
       "yesPct": 39.5,
       "noPct": 60.5,
       "outcome": "trailing",
       "final": false
     },
     "40": {
-      "yes": 6303834,
-      "no": 6836134,
+      "yes": 6303852,
+      "no": 6836153,
       "yesPct": 48.0,
       "noPct": 52.0,
       "outcome": "trailing",
       "final": false
     },
     "41": {
-      "yes": 5770314,
-      "no": 7127205,
+      "yes": 5770329,
+      "no": 7127227,
       "yesPct": 44.7,
       "noPct": 55.3,
       "outcome": "trailing",
       "final": false
     },
     "42": {
-      "yes": 6661434,
-      "no": 6362070,
+      "yes": 6661449,
+      "no": 6362091,
       "yesPct": 51.1,
       "noPct": 48.9,
       "outcome": "leading",
       "final": false
     },
     "43": {
-      "yes": 5413997,
-      "no": 7393934,
+      "yes": 5414007,
+      "no": 7393962,
       "yesPct": 42.3,
       "noPct": 57.7,
       "outcome": "trailing",
       "final": false
     },
     "44": {
-      "yes": 2300027,
-      "no": 10482552,
+      "yes": 2300033,
+      "no": 10482588,
       "yesPct": 18.0,
       "noPct": 82.0,
       "outcome": "trailing",
       "final": false
     },
     "45": {
-      "yes": 5545764,
-      "no": 7200366,
+      "yes": 5545779,
+      "no": 7200393,
       "yesPct": 43.5,
       "noPct": 56.5,
       "outcome": "trailing",
@@ -165,5 +165,5 @@
       ]
     }
   },
-  "reportTime": "2026-12-02T16:15:00"
+  "reportTime": "2026-12-03T17:07:00"
 }
