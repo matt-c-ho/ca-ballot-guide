@@ -4,6 +4,7 @@
   python3 scripts/fetch-results.py                 # statewide props from the Secretary of State feed
   python3 scripts/fetch-results.py --local O=41250,19870 --source "Santa Clara County Registrar of Voters" \
       --source-url https://... --as-of "Nov 4, 5:00 p.m."   # enter a local measure by hand
+      (add --final when the figures are the county's certified results: passed/failed, final)
 
 State results: https://api.sos.ca.gov/returns/ballot-measures. Before Election Day that feed
 serves test data, so this refuses any report stamped before polls close. It also refuses a
@@ -101,6 +102,7 @@ def main():
     ap.add_argument("--source-url", help="where the --local figures were published")
     ap.add_argument("--as-of", help="when the --local figures were published, as shown on the source")
     ap.add_argument("--certified", action="store_true", help="write the certified statewide results")
+    ap.add_argument("--final", action="store_true", help="the --local figures are the county's certified results")
     a = ap.parse_args()
 
     election = load("election.json")
@@ -112,6 +114,8 @@ def main():
     results = load("results.json")
     old = dict(results.get("measures") or {})
 
+    if a.final and not a.local:
+        refuse("--final is for --local figures; use --certified for the statewide results")
     if a.local:
         if not (a.source and a.source_url and a.as_of):
             refuse("--local needs --source, --source-url and --as-of so the page can say where the figures came from")
@@ -119,7 +123,10 @@ def main():
             m = re.fullmatch(r"([A-Za-z0-9]+)=(\d+),(\d+)", item.replace(" ", ""))
             if not m or m[1] not in measures or m[1] in state_ids:
                 refuse(f"{item!r} is not ID=YES,NO for a local measure ({', '.join(sorted(set(measures) - state_ids))})")
-            e = entry(int(m[2]), int(m[3]), measures[m[1]][1])
+            was = old.get(m[1]) or {}
+            if was.get("final") and not a.final:
+                refuse(f"{m[1]} is already certified; pass --final to correct its certified figures")
+            e = entry(int(m[2]), int(m[3]), measures[m[1]][1], final=a.final)
             e.update(source=a.source, sourceUrl=a.source_url, updated=a.as_of)
             results["measures"][m[1]] = e
             print(f"{m[1]}: {e['yesPct']}% yes ({e['yes']:,} / {e['no']:,}), {e['outcome']}")

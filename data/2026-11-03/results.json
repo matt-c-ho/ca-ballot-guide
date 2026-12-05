@@ -168,6 +168,50 @@
           "certified": true
         }
       ]
+    },
+    "O": {
+      "yes": 18678,
+      "no": 7083,
+      "yesPct": 72.5,
+      "noPct": 27.5,
+      "outcome": "passed",
+      "final": true,
+      "source": "Santa Clara County Registrar of Voters, certified results",
+      "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
+      "updated": "Dec 3, 12:12 p.m. PT"
+    },
+    "P": {
+      "yes": 18790,
+      "no": 6675,
+      "yesPct": 73.8,
+      "noPct": 26.2,
+      "outcome": "passed",
+      "final": true,
+      "source": "Santa Clara County Registrar of Voters, certified results",
+      "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
+      "updated": "Dec 3, 12:12 p.m. PT"
+    },
+    "Q": {
+      "yes": 7863,
+      "no": 3724,
+      "yesPct": 67.9,
+      "noPct": 32.1,
+      "outcome": "passed",
+      "final": true,
+      "source": "Santa Clara County Registrar of Voters, certified results",
+      "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
+      "updated": "Dec 3, 12:12 p.m. PT"
+    },
+    "R": {
+      "yes": 2317,
+      "no": 1215,
+      "yesPct": 65.6,
+      "noPct": 34.4,
+      "outcome": "failed",
+      "final": true,
+      "source": "Santa Clara County Registrar of Voters, certified results",
+      "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
+      "updated": "Dec 3, 12:12 p.m. PT"
     }
   },
   "reportTime": "2026-12-03T17:07:00"
