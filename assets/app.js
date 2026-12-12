@@ -170,7 +170,7 @@ const passWords = pct => pct > 66 ? "two-thirds (66.7%) yes" : pct === 50 ? "mor
 function resultSource(r) {
   const own = k => (k in r ? r[k] : S.results[k]);
   const src = own("source"), url = own("sourceUrl"), when = own("updated");
-  return `${esc(src || "")}${when ? ` · updated ${esc(when)}` : ""}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener">official results</a>` : ""}`;
+  return `${esc(src || "")}${when ? ` · ${r.final ? "certified" : "updated"} ${esc(when)}` : ""}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener">official results</a>` : ""}`;
 }
 
 function resultsSection(m) {

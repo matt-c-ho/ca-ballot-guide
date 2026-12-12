@@ -176,7 +176,7 @@
       "noPct": 27.5,
       "outcome": "passed",
       "final": true,
-      "source": "Santa Clara County Registrar of Voters, certified results",
+      "source": "Santa Clara County Registrar of Voters",
       "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
       "updated": "Dec 3, 12:12 p.m. PT"
     },
@@ -187,7 +187,7 @@
       "noPct": 26.2,
       "outcome": "passed",
       "final": true,
-      "source": "Santa Clara County Registrar of Voters, certified results",
+      "source": "Santa Clara County Registrar of Voters",
       "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
       "updated": "Dec 3, 12:12 p.m. PT"
     },
@@ -198,7 +198,7 @@
       "noPct": 32.1,
       "outcome": "passed",
       "final": true,
-      "source": "Santa Clara County Registrar of Voters, certified results",
+      "source": "Santa Clara County Registrar of Voters",
       "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
       "updated": "Dec 3, 12:12 p.m. PT"
     },
@@ -209,7 +209,7 @@
       "noPct": 34.4,
       "outcome": "failed",
       "final": true,
-      "source": "Santa Clara County Registrar of Voters, certified results",
+      "source": "Santa Clara County Registrar of Voters",
       "sourceUrl": "https://results.enr.clarityelections.com/CA/Santa_Clara/127570/web.345435/#/summary",
       "updated": "Dec 3, 12:12 p.m. PT"
     }
