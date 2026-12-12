@@ -180,7 +180,7 @@ def main():
         if a.certified:
             results.update(status="final", reportTime=when.isoformat(),
                            updated=certified_on(),
-                           source="California Secretary of State, certified results", sourceUrl=sov)
+                           source="California Secretary of State", sourceUrl=sov)
         else:
             results.update(status="partial", reportTime=when.isoformat(),
                            updated=f"{feed['ReportingTime']} PT · {feed.get('Reporting', '').strip()}",
