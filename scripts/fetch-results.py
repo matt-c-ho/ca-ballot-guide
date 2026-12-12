@@ -21,6 +21,13 @@ file certified. Once certified, plain runs leave the statewide results alone. Ex
 certified yet. Local entries are kept as they are when the state results are refreshed.
 """
 import argparse, datetime as dt, json, re, subprocess, sys
+from zoneinfo import ZoneInfo
+
+
+def certified_on():
+    """Today's Pacific date, e.g. 'December 11, 2026' (the site shows it as 'certified <date>')."""
+    d = dt.datetime.now(ZoneInfo("America/Los_Angeles"))
+    return f"{d:%B} {d.day}, {d.year}"
 
 FEED = "https://api.sos.ca.gov/returns/ballot-measures"
 OFFICIAL = "https://electionresults.sos.ca.gov/returns/ballot-measures"
@@ -172,7 +179,7 @@ def main():
             results["measures"][pid] = e
         if a.certified:
             results.update(status="final", reportTime=when.isoformat(),
-                           updated=f"{feed['ReportingTime']} PT · certified",
+                           updated=certified_on(),
                            source="California Secretary of State, certified results", sourceUrl=sov)
         else:
             results.update(status="partial", reportTime=when.isoformat(),

@@ -453,7 +453,7 @@ function myBallotView() {
     <section class="section">
       <label class="voted"><input type="checkbox" data-voted${voted ? " checked" : ""}> I've cast my ballot${voted && b.on ? ` <span class="muted small">(marked ${fmtDay(b.on)})</span>` : ""}</label>
       <p class="small"><b>${esc(summary)}</b></p>
-      ${results ? `<p class="src">${esc(S.results.source || "Results")}${S.results.updated ? ` · updated ${esc(S.results.updated)}` : ""}${S.results.status !== "final" ? " · counting continues" : ""}</p>` : ""}
+      ${results ? `<p class="src">${esc(S.results.source || "Results")}${S.results.updated ? ` · ${S.results.status === "final" ? "certified" : "updated"} ${esc(S.results.updated)}` : ""}${S.results.status !== "final" ? " · counting continues" : ""}</p>` : ""}
     </section>
     ${E.jurisdictions.map(j => {
       const list = all.filter(m => m._j === j.id);
